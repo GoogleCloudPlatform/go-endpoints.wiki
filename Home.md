@@ -41,7 +41,7 @@ func init() {
     method.SetResourceName("things")
     // "my.things" would work too (think of "drive.files.list")
 
-    // Serve discovery and registered service methods over HTTP for both REST and RPC.
+    // Serve discovery and registered service methods over HTTP from the BackendService.
     http.Handle("/_ah/spi/", endpoints.HttpHandler)
     // or endpoints.HandleHttp()
 }
