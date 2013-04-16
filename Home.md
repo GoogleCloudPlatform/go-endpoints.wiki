@@ -36,6 +36,11 @@ func init() {
     // (inferred from the method name and Req struct fields)
     method.SetPath("/do/{a}/foo-bar/{d}")
 
+    // I could also move this method into a discovery "resources" section.
+    // Otherwise, this would've been placed into the top-leve "methods" of discovery doc.
+    method.SetResourceName("things")
+    // "my.things" would work too (think of "drive.files.list")
+
     // Serve discovery + REST and RPC registered service methods.
     http.Handle("/_ah/spi/", endpoints.HttpHandler)
     // or endpoints.HandleHttp()
