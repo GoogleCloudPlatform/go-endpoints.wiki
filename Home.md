@@ -19,7 +19,7 @@ func init() {
 
     // Will implicitly call
     // endpoints.RegisterService(s, "myservice", "v1", "My Service API", "description")
-    // then register methods of s and create a discovery doc (REST+RPC) inferred from
+    // then register methods of s and create a discovery doc inferred from
     // their declarations.
     endpoints.RegisterServiceWithDefaults(s)
 
@@ -41,7 +41,7 @@ func init() {
     method.SetResourceName("things")
     // "my.things" would work too (think of "drive.files.list")
 
-    // Serve discovery + REST and RPC registered service methods.
+    // Serve discovery and registered service methods over HTTP for both REST and RPC.
     http.Handle("/_ah/spi/", endpoints.HttpHandler)
     // or endpoints.HandleHttp()
 }
