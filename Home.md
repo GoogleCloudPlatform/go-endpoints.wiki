@@ -10,7 +10,20 @@ type Req struct {
 
 type MyService struct {}
 
-func (s *MyService) DoSomething(req *Req, resp *Resp) {
+// DoSomething is free to return any kind of value that implements the error interface.
+// Some values of Error() have a special meaning and will result in a specific
+// HTTP status code as a response to the client:
+// "Bad Request" => 400
+// "Unauthorized" => 401
+// "Forbidden" => 403
+// "Not Found" => 404
+// "Internal Server Error" => 500
+//
+// If the method wants to return a non-default error message, it can do so in a suffix, e.g.
+// "Not Found: Look somewhere else!"
+//
+// When returned error doesn't match any of the above, the default HTTP status code is 500.
+func (s *MyService) DoSomething(req *Req, resp *Resp) error {
     // ...
 }
 
