@@ -1,8 +1,8 @@
 Go Endpoints has its own field tag `endpoints` which you can use to let your clients know what a service method data constraints are (on input):
 
-* `req`, means "required".
+* `req`, means "required". Validation will fail if the value equals the zero value of the type.
 * `d`, default value, cannot be used together with `req`.
-* `min` and `max` constraints. Can be used only on `int` and `uint` (8/16/32/64 bits).
+* `min` and `max` constraints. Can be used only on `int` and `uint` (8/16/32/64 bits) and strings.
 * `desc`, a field description. Cannot contain a `,` (comma) for now.
 
 Let's see an example:
